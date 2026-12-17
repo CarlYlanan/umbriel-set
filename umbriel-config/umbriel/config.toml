@@ -1,0 +1,327 @@
+# Umbriel configuration converted from ~/.config/niri/config.kdl
+# Place at ~/.config/umbriel/config.toml
+#
+# Validate with: umbriel config validate
+# After first login, run `umbriel outputs` and `umbriel windows` to confirm
+# output names and app IDs; see the notes in the file.
+
+# ────────────── General / Startup ──────────────
+
+[general]
+autostart = [
+    "/usr/lib/polkit-kde-authentication-agent-1 &",
+    "awww-daemon",
+    "mako",
+    "waybar",
+    "~/.config/waybar/scripts/sway.sh",
+]
+show_cheatsheet = false
+# xwayland defaults to true, matching Niri's default Wayland+X11 session.
+
+# Umbriel reserves/sets DISPLAY, XDG_SESSION_TYPE, and XDG_CURRENT_DESKTOP itself.
+[environment]
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+QT_QPA_PLATFORM = "wayland"
+QT_WAYLAND_DISABLE_WINDOWDECORATION = "1"
+
+# ────────────── Outputs ──────────────
+# Connector names come from the running Niri session (DP-1 / DP-2 / HDMI-A-1).
+# The monitor identities from Niri are in the comments; if a mode/position does
+# not apply, run `umbriel outputs` and rename the section (or use the monitor
+# identity in quotes, e.g. [output."Microstep G274QPX CC2HC75400354"]).
+
+# Microstep G274QPX CC2HC75400354 (main, 2560x1440 @ 240Hz)
+[output."DP-1"]
+mode = "2560x1440@240.002"
+position = [0, 0]
+scale = 1
+focus_at_startup = true
+
+# GIGA-BYTE TECHNOLOGY CO., LTD. GIGABYTE G24F 21480B001226 (left, 1920x1080 @ 165Hz)
+[output."DP-2"]
+mode = "1920x1080@165.000"
+position = [-1920, 180]
+scale = 1
+# To rotate this monitor vertically, change to: transform = "270"
+transform = "normal"
+
+# ASUSTek COMPUTER INC VG255 J5LMQS084001 (right, 1920x1080 @ 75Hz)
+[output."HDMI-A-1"]
+mode = "1920x1080@74.906"
+position = [2560, 250]
+scale = 1
+
+# ────────────── Input ──────────────
+
+[input.keyboard]
+layout = "us"
+numlock_toggle = true
+
+[input.mouse]
+accel_profile = "flat"
+sensitivity = 0.1
+# Niri used scroll-method "on-button-down" with button 274 (middle click).
+# Umbriel's equivalent is scroll_button; move the mouse while holding it.
+scroll_button = "MouseMiddle"
+
+[input.touchpad]
+tap = true
+natural_scroll = true
+accel_profile = "flat"
+
+[input.tablet]
+# Niri mapped the tablet to "Microstep G274QPX CC2HC75400354".
+# DP-1 is the connector; switch to the monitor identity if you prefer.
+map_to_output = "DP-1"
+
+[input.focus]
+follows_mouse = true
+hover_raises = false
+
+[input.cursor]
+theme = "miku-cursor-linux"
+size = 24
+
+[workspaces]
+back_and_forth = true
+
+# ────────────── Keybinds ──────────────
+
+[keybinds]
+
+# Applications
+"Mod+Return" = { action = "spawn kitty", repeat = false }
+"Mod+Shift+Return" = { action = "spawn wezterm", repeat = false }
+"Mod+Space" = { action = "spawn TERMINAL=alacritty rofi -show drun", repeat = false }
+"Mod+B" = { action = "spawn floorp", repeat = false }
+"Mod+Alt+L" = { action = "spawn swaylock", repeat = false }
+"Mod+E" = { action = "spawn nautilus", repeat = false }
+
+# Audio / media
+"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true }
+"XF86AudioPause" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true }
+
+# Window focus / movement
+"Mod+Q" = { action = "window-close", repeat = false }
+
+"Mod+Left" = "window-focus-left"
+"Mod+H" = "window-focus-left"
+"Mod+Right" = "window-focus-right"
+"Mod+L" = "window-focus-right"
+"Mod+Up" = "window-focus-up"
+"Mod+K" = "window-focus-up"
+"Mod+Down" = "window-focus-down"
+"Mod+J" = "window-focus-down"
+
+"Mod+Ctrl+Left" = "column-move-left"
+"Mod+Ctrl+H" = "column-move-left"
+"Mod+Ctrl+Right" = "column-move-right"
+"Mod+Ctrl+L" = "column-move-right"
+"Mod+Ctrl+Up" = "window-move-up"
+"Mod+Ctrl+K" = "window-move-up"
+"Mod+Ctrl+Down" = "window-move-down"
+"Mod+Ctrl+J" = "window-move-down"
+
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+Ctrl+Home" = "column-move-to-first"
+"Mod+Ctrl+End" = "column-move-to-last"
+
+"Mod+Shift+Left" = "output-focus-left"
+"Mod+Shift+Right" = "output-focus-right"
+"Mod+Shift+Up" = "output-focus-up"
+"Mod+Shift+Down" = "output-focus-down"
+
+"Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
+"Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
+
+# Workspaces
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "column-move-to-workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "column-move-to-workspace-previous", cooldown_ms = 150 }
+
+"Mod+WheelRight" = "window-focus-right"
+"Mod+WheelLeft" = "window-focus-left"
+"Mod+Ctrl+WheelRight" = "column-move-right"
+"Mod+Ctrl+WheelLeft" = "column-move-left"
+
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Ctrl+Shift+WheelDown" = "column-move-right"
+"Mod+Ctrl+Shift+WheelUp" = "column-move-left"
+
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+
+"Mod+Ctrl+1" = "column-move-to-workspace 1"
+"Mod+Ctrl+2" = "column-move-to-workspace 2"
+"Mod+Ctrl+3" = "column-move-to-workspace 3"
+"Mod+Ctrl+4" = "column-move-to-workspace 4"
+"Mod+Ctrl+5" = "column-move-to-workspace 5"
+"Mod+Ctrl+6" = "column-move-to-workspace 6"
+"Mod+Ctrl+7" = "column-move-to-workspace 7"
+"Mod+Ctrl+8" = "column-move-to-workspace 8"
+"Mod+Ctrl+9" = "column-move-to-workspace 9"
+
+"Mod+Tab" = "workspace-focus-last"
+
+# Layout controls
+"Mod+Ctrl+F" = "window-toggle-maximize"
+"Mod+C" = "column-center"
+# Niri's center-visible-columns has no direct Umbriel equivalent.
+
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent +0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent +0.1"
+
+# Modes
+"Mod+T" = { action = "window-toggle-floating", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
+
+# Screenshots
+# Niri's built-in screenshot actions have no Umbriel equivalent, and grim/slurp
+# are not installed. To restore these, install grim/slurp and bind e.g.:
+# "Ctrl+Shift+1" = "spawn grim -g \"$(slurp)\" ~/Pictures/screenshot.png"
+# "Ctrl+Shift+2" = "spawn grim ~/Pictures/screenshot-screen.png"
+
+# Emergency escape / shortcuts inhibition
+"Mod+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+"Mod+Shift+Escape" = { action = "cheatsheet-toggle", repeat = false }
+
+# Exit / power
+"Ctrl+Alt+Delete" = { action = "spawn ~/.config/rofi/powermenu/type-5/powermenu.sh", repeat = false }
+"Mod+Shift+P" = "dpms-off"
+"Mod+O" = { action = "overview-toggle", repeat = false }
+
+# Miscellaneous
+"Ctrl+Alt+R" = { action = "spawn obs-cmd replay save", repeat = false }
+"Mod+Shift+S" = { action = "spawn steam", repeat = false }
+"Mod+Shift+G" = { action = "spawn ~/.config/waybar/scripts/rotate.sh", repeat = false }
+"Mod+Ctrl+Shift+V" = { action = "spawn vesktop", repeat = false }
+
+# ────────────── Layout ──────────────
+
+[layout]
+gap = 5
+extent_presets = [0.33333, 0.5, 0.66667]
+
+[layout.scrolling]
+center_focused = "never"
+
+# ────────────── Appearance / Theme ──────────────
+
+[appearance]
+prefer_no_csd = true
+border_width = 3
+corner_radius = 20
+
+[appearance.shadow]
+enabled = true
+softness = 30
+offset_x = 0
+offset_y = 0
+
+[colors]
+background = "#0F1117FF"
+text_primary = "#ECEFF4FF"
+text_muted = "#91929AFF"
+accent_primary = "#00BEBEFF"
+accent_secondary = "#FF4D6DFF"
+error = "#FF4D6DFF"
+shadow = "#00BEBE66"
+
+[colors.border]
+focused = "#00BEBEFF"
+unfocused = "#505050FF"
+
+# ────────────── Animations ──────────────
+# Mapped approximately from the Niri spring/duration settings.
+
+[animation]
+enabled = true
+duration_ms = 250
+curve = "easeout"
+
+[animation.windows_in]
+enabled = true
+duration_ms = 200
+curve = "easeout"
+style = "popin"
+scale = 0.5
+
+[animation.windows_out]
+enabled = true
+duration_ms = 200
+curve = "easeout"
+style = "popin"
+scale = 0.8
+
+[animation.windows_move]
+enabled = true
+curve = "spring:1,800"
+
+[animation.windows_resize]
+enabled = true
+curve = "spring:1,1000"
+
+[animation.windows_opacity]
+enabled = true
+curve = "spring:1,900"
+
+[animation.workspaces]
+enabled = true
+style = "slide"
+curve = "spring:1,1000"
+
+[animation.overview]
+enabled = true
+curve = "spring:1,900"
+workspace_curve = "spring:1,900"
+
+[animation.border]
+enabled = true
+curve = "spring:1,900"
+
+# ────────────── Window Rules ──────────────
+
+# Firefox Picture-in-Picture opens floating.
+[[window_rule]]
+match.app_id = 'firefox$'
+match.title = "^Picture-in-Picture$"
+default_floating = true
+
+# SteamVR windows open floating.
+[[window_rule]]
+match.app_id = "^steam"
+match.title = "^SteamVR"
+default_floating = true
+
+# Nautilus opens floating (from Niri).
+[[window_rule]]
+match.app_id = '^org\.gnome\.Nautilus$'
+default_floating = true
+
+# SPICE window opens fullscreen on the left monitor (DP-2; was "DP-2" in Niri).
+[[window_rule]]
+match.app_id = '^spice64\.exe$'
+match.title = "Main Screen"
+default_output = "DP-2"
+default_fullscreen = true

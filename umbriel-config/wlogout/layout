@@ -1,0 +1,15 @@
+{
+    "label" : "logout",
+    "action" : "umbriel msg session-quit skip-confirmation",
+    "text" : "LOGOUT"
+}
+{
+    "label" : "shutdown",
+    "action" : "systemctl poweroff",
+    "text" : "SHUTDOWN"
+}
+{
+    "label" : "reboot",
+    "action" : "systemctl reboot",
+    "text" : "REBOOT"
+}
