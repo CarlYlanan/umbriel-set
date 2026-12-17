@@ -61,6 +61,39 @@ rewrite_home_paths() {
         "$file"
 }
 
+setup_mounts() {
+    declare -A FSTAB_ENTRIES=(
+        ["/mnt/2TB"]="UUID=2695-88E0  /mnt/2TB  exfat  defaults,uid=1000,gid=1000,umask=000  0  0"
+        ["/mnt/IHATEWINDOW"]="UUID=A386-5F74  /mnt/IHATEWINDOW  vfat  defaults,uid=1000,gid=1000,umask=000  0  0"
+        ["/mnt/server"]="//192.168.31.15/storage  /mnt/server  cifs  credentials=/etc/samba/credentials,uid=1000,gid=1000,_netdev,nofail,x-systemd.automount  0  0"
+    )
+
+    echo "Setting up mounts..."
+    for mountpoint in "${!FSTAB_ENTRIES[@]}"; do
+        sudo mkdir -p "$mountpoint"
+
+        if awk -v mp="$mountpoint" '$2 == mp { found = 1 } END { exit !found }' /etc/fstab; then
+            echo "fstab entry already exists for $mountpoint, skipping."
+            continue
+        fi
+
+        echo "Adding fstab entry for $mountpoint"
+        # Ensure fstab ends with a newline before appending.
+        [ -s /etc/fstab ] && [ "$(tail -c 1 /etc/fstab)" != "" ] && echo | sudo tee -a /etc/fstab >/dev/null
+        printf '%s\n' "${FSTAB_ENTRIES[$mountpoint]}" | sudo tee -a /etc/fstab >/dev/null
+    done
+
+    if [ ! -f /etc/samba/credentials ]; then
+        echo "Note: /etc/samba/credentials not found; /mnt/server will not mount until it exists."
+    fi
+
+    if sudo mount -a; then
+        echo "Mounted all fstab entries."
+    else
+        echo "Warning: mount -a reported errors; check the mount points manually."
+    fi
+}
+
 if command -v umbriel >/dev/null 2>&1; then
     echo "Validating Umbriel configuration..."
     umbriel config validate -c "$SCRIPT_DIR/umbriel/config.toml"
@@ -87,6 +120,8 @@ chmod +x \
     "$CONFIG_ROOT/waybar/waybar.sh" \
     "$CONFIG_ROOT/waybar/scripts/"*.sh \
     "$CONFIG_ROOT/rofi/powermenu/type-5/powermenu.sh" 2>/dev/null || true
+
+setup_mounts
 
 if ! command -v wlogout >/dev/null 2>&1; then
     echo "Note: wlogout is not installed; its config was still deployed to $CONFIG_ROOT/wlogout."

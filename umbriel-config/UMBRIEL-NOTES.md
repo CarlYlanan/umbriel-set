@@ -5,6 +5,8 @@ Run `./setup.sh` from this folder. It backs up existing files and deploys
 `pipewire/` into `~/.config/`, then installs the referenced `things/`,
 `fastfetch_items/`, and `wallpapers/` folders under
 `~/Pictures/git/Desktop-Config/` and fixes old hard-coded home paths.
+It also creates `/mnt/2TB`, `/mnt/IHATEWINDOW`, and `/mnt/server`, adds their
+fstab entries (skipping any that already exist), and runs `mount -a`.
 
 ## What's included
 
